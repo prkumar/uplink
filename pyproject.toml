@@ -20,6 +20,7 @@ authors = [
   { name = 'Alexander Shadchin' },
   { name = 'Ernesto Avilés Vázquez' },
   { name = 'Leiser Fernández Gallo', email = 'leiserfg@gmail.com' },
+  { name = 'jeremyjpj0916' },
 ]
 license = { file = 'LICENSE' }
 keywords = ['http', 'api', 'rest', 'client', 'retrofit']

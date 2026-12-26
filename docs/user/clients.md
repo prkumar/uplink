@@ -26,12 +26,13 @@ github = GitHub(BASE_URL, client=...)
 
 For example, you can use the `client` parameter to pass in your own
 [Requests
-session](http://docs.python-requests.org/en/master/user/advanced/#session-objects)
+session](https://requests.readthedocs.io/en/latest/user/advanced/#session-objects)
 object:
 
 ``` python
+import requests
+
 session = requests.Session()
-session.verify = False
 github = GitHub(BASE_URL, client=session)
 ```
 
@@ -51,6 +52,24 @@ from requests_oauthlib import OAuth2Session
 session = OAuth2Session(...)
 api = MyApi(BASE_URL, client=session)
 ```
+
+### Using a Client Certificate with Requests
+
+If your API requires a [client certificate](https://requests.readthedocs.io/en/latest/user/advanced/#client-side-certificates),
+set `session.cert` before passing the session to your consumer. For
+separate certificate and private key files, supply the certificate path first:
+
+``` python
+import requests
+
+session = requests.Session()
+session.cert = ("/path/to/client.crt", "/path/to/client.key")
+api = MyConsumer(BASE_URL, client=session)
+```
+
+If one PEM file contains both the certificate and its private key, use
+`session.cert = "/path/to/client.pem"` instead. Use a dedicated session
+for that API. Requests still verifies the server certificate by default.
 
 ## Synchronous vs. Asynchronous
 
