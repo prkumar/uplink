@@ -149,12 +149,32 @@ parameter will not appear in the request.
 def get_repos(self, username, sort: Query = None): pass
 ```
 
+With this version of `get_repos` on your `GitHub` client, compare the
+request URLs with and without `sort`:
+
+``` python
+>>> github = GitHub(base_url="https://api.github.com/")
+>>> github.get_repos("octocat").url
+'https://api.github.com/users/octocat/repos'
+>>> github.get_repos("octocat", sort="updated").url
+'https://api.github.com/users/octocat/repos?sort=updated'
+```
+
 Useful for "catch-all" or complex query parameter combinations, the
 `uplink.QueryMap` annotation accepts a mapping of query parameters:
 
 ``` python
 @get("users/{username}/repos")
 def get_repos(self, username, **options: QueryMap): pass
+```
+
+With the `QueryMap` version, pass each query parameter as a keyword
+argument. Here, `username` still fills the path, while `sort` and
+`per_page` become query parameters:
+
+``` python
+>>> github = GitHub(base_url="https://api.github.com/")
+>>> response = github.get_repos("octocat", sort="updated", per_page=5)
 ```
 
 You can set static query parameters for a method using the
